@@ -14,7 +14,7 @@ const client=new Client({name:'onoma-test',version:'1.0.0'})
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${server.address().port}/mcp`)))
   const list=await client.listTools()
-  for(const name of ['discover_services','resolve_identity','verify_account_consent','inspect_payment_preferences','quote_balance_check','check_balance']) if(!list.tools.some(t=>t.name===name)) throw new Error(`Missing ${name}`)
+  for(const name of ['discover_services','resolve_identity','verify_registry_association','verify_account_consent','inspect_payment_preferences','quote_balance_check','check_balance']) if(!list.tools.some(t=>t.name===name)) throw new Error(`Missing ${name}`)
   const discovery=await client.callTool({name:'discover_services',arguments:{}})
   if(!discovery.structuredContent?.names?.includes('analyst.onoma-fleet.eth')) throw new Error('Discovery failed')
   const quote=await client.callTool({name:'quote_balance_check',arguments:{address:'0xFFF4f38365e04a649bF336DC62a775Ca0190E9AA'}})

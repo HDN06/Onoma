@@ -2,7 +2,9 @@
 
 Know who you pay.
 
-Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. The former arbitrary wallet transfer form has been removed while authenticated quotes and payment validation are unfinished. A prior scripted Sepolia transfer to the resolved name succeeded, but was not an application payment. Registry verification and AI agent execution are not implemented yet.
+Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. The former arbitrary wallet transfer form has been removed while authenticated quotes and payment validation are unfinished. A prior scripted Sepolia transfer to the resolved name succeeded, but was not an application payment. AI agent execution is not implemented yet.
+
+The analyst is registered in the ERC-8004 Sepolia identity registry as ID `11947`. Its on-chain data URI claims the ENS name; the ENS name publishes the matching draft ENSIP-25 attestation. `com.onoma.registry` is a self-published discovery pointer, not proof a registry is trustworthy. The association check verifies the claim and attestation but does not establish reputation, safety, AI capability, spending authority or service quality. Only Sepolia and on-chain base64 JSON metadata are supported.
 
 The app verifies draft ENSIP-28 EOA account-consent signatures for Sepolia, including expiry and name binding. Contract-account (ERC-1271) verification is not implemented and is shown as unsupported. A verified operating account is not a payment address or proof of agent quality. The live site is https://onoma-fleet.vercel.app; it may lag the latest commit during deployment.
 

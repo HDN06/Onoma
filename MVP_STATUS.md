@@ -8,6 +8,8 @@ The server uses the official MCP SDK and adds discovery and ENS inspection tools
 
 An isolated signed-quote validation primitive has passing negative tests but is not integrated or sufficient for payment authorization; quote issuance, trust establishment, replay protection and settlement verification are missing.
 
-Not complete: authenticated quotes, payment firewall, wallet transaction flow tied to a quote, payment-to-service settlement, ENSIP-25 registry verification, AI-agent interaction, and comprehensive security and browser testing. A prior scripted Sepolia transfer was separate from service delivery. The free service does not require payment. No universal identity or payment safety is implied by account consent.
+Not complete: authenticated quotes, payment firewall, wallet transaction flow tied to a quote, payment-to-service settlement, AI-agent interaction, and comprehensive security and browser testing. A prior scripted Sepolia transfer was separate from service delivery. The free service does not require payment. No universal identity or payment safety is implied by account consent.
+
+ERC-8004 Sepolia identity ID 11947 and its ENSIP-25 association are on-chain and verified from the registry metadata and ENS record. The registry pointer is self-published; association does not establish registry credibility, safety or service quality. The local browser displayed the verified association and the SDK server includes an inspection tool; production verification is pending deployment.
 
 To inspect: visit the production URL, enter `analyst.onoma-fleet.eth`, read the records and request the free quote. The live endpoint is `https://onoma-fleet.vercel.app/api/mcp`; `node scripts/check-mcp-client.mjs` runs an independent official SDK client. ENS endpoint transaction: https://sepolia.etherscan.io/tx/0xeb35a7a09d54009b1997d958a1ed90b0dcc1f4708cd0c5e44a342c96ca0753b7.

@@ -4,6 +4,7 @@ import { normalize } from 'viem/ens'
 import { sepolia } from 'viem/chains'
 import { readData, verifyAccounts } from './consent.js'
 import { parsePreferences } from './preferences.js'
+import { verifyRegistry } from './registry.js'
 
 const client = createPublicClient({ chain: sepolia, transport: http() })
 const app = document.querySelector('#app')
@@ -48,6 +49,18 @@ document.querySelector('form').addEventListener('submit', async event => {
       if (lookupId !== lookupSequence) return
       verification.textContent = accounts.length ? accounts.map(item => item.verified ? `Consent verified for ${item.account} until ${new Date(Number(item.expiresAt)*1000).toLocaleDateString()}. This is an operating account, not a payment address.` : `Consent not verified for ${item.account}: ${item.reason}`).join(' ') : 'No signed owned accounts published.'
     } catch (error) { verification.textContent = `Could not verify owned accounts: ${error.shortMessage || error.message}` }
+    if (lookupId !== lookupSequence) return
+    const registryStatus=document.createElement('div'); registryStatus.className='notice'; registryStatus.textContent='Checking registry association…'; result.append(registryStatus)
+    try {
+      const raw=await client.getEnsText({name,key:'com.onoma.registry'})
+      if (lookupId !== lookupSequence) return
+      if(!raw) registryStatus.textContent='Registry association unavailable: no registry pointer published.'
+      else {
+        const association=await verifyRegistry(client,name,JSON.parse(raw))
+        if (lookupId !== lookupSequence) return
+        registryStatus.textContent=association.verified ? `Registry association verified: ${association.registry}, agent #${association.agentId}. The registry entry claims this ENS name and the name attests to the entry. This is not a safety or quality guarantee.` : `Registry association failed: registry name claim ${association.claim?'present':'missing'}, ENS attestation ${association.attested?'present':'missing'}.`
+      }
+    } catch(error) { registryStatus.textContent=`Registry association unavailable or invalid: ${error.shortMessage || error.message}` }
     const preferences=document.createElement('div'); preferences.className='notice'; preferences.textContent='Reading payment preferences…'; result.append(preferences)
     try {
       const entries=parsePreferences(await readData(client,name,'payment-preference'))
@@ -72,7 +85,7 @@ document.querySelector('form').addEventListener('submit', async event => {
       }); result.append(quote)
     }
     const note = document.createElement('p'); note.className = 'notice'; note.textContent = 'These are self-published ENS records, not verified claims. Verification, quote and payment are not yet available.'; result.append(note)
-    note.textContent = 'ENS records and free quotes are self-published claims. Registry verification and authenticated payment are unavailable. No payment is required for the free service.'
+    note.textContent = 'ENS records and free quotes are self-published claims. Registry association does not verify service quality. Authenticated payment is unavailable; the free service needs no payment.'
   } catch (error) { if (lookupId === lookupSequence) result.textContent = `Resolution failed: ${error.shortMessage || error.message}` }
   finally { if (lookupId === lookupSequence) button.disabled = false }
 })
