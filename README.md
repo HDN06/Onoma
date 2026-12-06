@@ -24,6 +24,8 @@ The MCP service uses the official TypeScript SDK with stateless Streamable HTTP.
 
 The planned server-only configuration uses `KV_REST_API_URL`, `KV_REST_API_TOKEN` and a separate Sepolia-only `SERVICE_PRIVATE_KEY`. Do not expose these through `VITE_` variables or logs. The Upstash store and settlement checks are isolated, not yet a paid workflow; Redis concurrency and end-to-end redemption remain unverified. `GET /api/commerce-status` reports connectivity and signer-match state without returning credentials. Paid execution stays disabled.
 
+An experimental `api/commerce` implementation is guarded by `ONOMA_PAID_ENABLED`; leave it unset or `false`. It has not passed end-to-end or abuse/security testing. `scripts/check-storage-live.mjs` uses a short-lived signed diagnostic request to test a temporary Redis record on the deployed service; it does not send funds. A successful diagnostic is not a complete commerce security audit.
+
 Run locally with `npm install` and `npm run dev`. The public Sepolia RPC must be reachable by the browser. A production build is available with `npm run build`. `npm run check:ens` checks the documented ENS readiness fixture against Sepolia. `node scripts/create-wallets.mjs` creates two new keys in an exclusive, owner-readable `.env`; it refuses to overwrite an existing file. Use these accounts only for this project on Sepolia and never fund them with real assets.
 
 ENSIP-25, ENSIP-26, ENSIP-28 and ENSIP-31 are drafts. ENS Enhanced Access Control governs ENS permissions; it does not limit wallet spending.
