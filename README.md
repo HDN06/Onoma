@@ -2,7 +2,7 @@
 
 Know who you pay.
 
-Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. A connected browser wallet can submit a Sepolia ETH transfer after the app re-resolves the address and checks it has not changed. A scripted Sepolia transfer to the resolved name succeeded; the browser-wallet flow has not yet been tested end to end. Registry verification and AI agent execution are not implemented yet.
+Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. The former arbitrary wallet transfer form has been removed while authenticated quotes and payment validation are unfinished. A prior scripted Sepolia transfer to the resolved name succeeded, but was not an application payment. Registry verification and AI agent execution are not implemented yet.
 
 The app verifies draft ENSIP-28 EOA account-consent signatures for Sepolia, including expiry and name binding. Contract-account (ERC-1271) verification is not implemented and is shown as unsupported. A verified operating account is not a payment address or proof of agent quality. The live site is https://onoma-fleet.vercel.app; it may lag the latest commit during deployment.
 
@@ -13,6 +13,8 @@ An experimental no-key browser model was tested and cut: it confused wallet addr
 The project owns `onoma-fleet.eth` on Sepolia and has deployed its permissioned resolver. An operator can update the `com.onoma.availability` text key; this grant applies across names served by that resolver. A protected `agent-context` write was rejected in simulation. This is record delegation, not a spending limit.
 
 The first registered subname is `analyst.onoma-fleet.eth`. It resolves to the test wallet and publishes its live MCP endpoint. The experimental service in `api/mcp.js` returns free quotes and reads Sepolia account balances. It is deterministic software, not an AI model, and does not require or verify payment. The parent registry retains administrative control over the subname. `scripts/create-agent.mjs` documents the setup; it is a one-time deployment script and should not be rerun after registration.
+
+The official MCP TypeScript SDK client successfully connected to the deployed endpoint, listed its tools and invoked `check_balance`. Run `node scripts/check-mcp-client.mjs` to repeat this read-only test. This confirms that particular client flow, not complete protocol conformance or an AI-driven interaction. The server itself remains a handwritten subset.
 
 Run locally with `npm install` and `npm run dev`. The public Sepolia RPC must be reachable by the browser. A production build is available with `npm run build`. `npm run check:ens` checks the documented ENS readiness fixture against Sepolia. `node scripts/create-wallets.mjs` creates two new keys in an exclusive, owner-readable `.env`; it refuses to overwrite an existing file. Use these accounts only for this project on Sepolia and never fund them with real assets.
 
