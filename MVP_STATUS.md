@@ -21,3 +21,5 @@ Not complete: authenticated quotes, payment firewall, wallet transaction flow ti
 ERC-8004 Sepolia identity ID 11947 and its ENSIP-25 association are on-chain and verified from the registry metadata and ENS record. The registry pointer is self-published; association does not establish registry credibility, safety or service quality. The local browser displayed the verified association, and the deployed SDK tool returned both `claim: true` and `attested: true` for the live name.
 
 To inspect: visit the production URL, enter `analyst.onoma-fleet.eth`, read the records and request the free quote. The live endpoint is `https://onoma-fleet.vercel.app/api/mcp`; `node scripts/check-mcp-client.mjs` runs an independent official SDK client. ENS endpoint transaction: https://sepolia.etherscan.io/tx/0xeb35a7a09d54009b1997d958a1ed90b0dcc1f4708cd0c5e44a342c96ca0753b7.
+
+The redesigned local explorer has been browser-tested for featured identity resolution and live verification results. The redesigned interface does not enable the staged paid flow; browser-wallet, mobile and production verification remain outstanding.
