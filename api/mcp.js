@@ -1,7 +1,7 @@
 import { createPublicClient, formatEther, http, isAddress } from 'viem'
 import { sepolia } from 'viem/chains'
 
-const client = createPublicClient({chain:sepolia,transport:http()})
+const client = createPublicClient({chain:sepolia,transport:http('https://ethereum-sepolia-rpc.publicnode.com',{timeout:5000,retryCount:0})})
 const tools = [
   {name:'quote_balance_check',description:'Quote a live Sepolia address balance check.',inputSchema:{type:'object',properties:{address:{type:'string',description:'Ethereum address to inspect'}},required:['address'],additionalProperties:false}},
   {name:'check_balance',description:'Read an address balance and block number from Sepolia.',inputSchema:{type:'object',properties:{address:{type:'string',description:'Ethereum address to inspect'}},required:['address'],additionalProperties:false}},
@@ -25,10 +25,9 @@ export default async function handler(req,res) {
   const address=params?.arguments?.address
   if(typeof address!=='string'||!isAddress(address)) return fail(-32602,'A valid Ethereum address is required')
   try {
-    const block=await client.getBlock()
-    const result=params.name==='quote_balance_check'
-      ? {service:'Sepolia balance check',address,price:'0',asset:'ETH',chainId:sepolia.id,expiresAt:new Date(Date.now()+300000).toISOString(),note:'Free testnet quote; no payment required.'}
-      : {address,balanceEth:formatEther(await client.getBalance({address,blockNumber:block.number})),chainId:sepolia.id,blockNumber:block.number.toString(),blockTimestamp:block.timestamp.toString()}
+    let result
+    if(params.name==='quote_balance_check') result={service:'Sepolia balance check',address,price:'0',asset:'ETH',chainId:sepolia.id,expiresAt:new Date(Date.now()+300000).toISOString(),note:'Free testnet quote; no payment required.'}
+    else { const block=await client.getBlock(); result={address,balanceEth:formatEther(await client.getBalance({address,blockNumber:block.number})),chainId:sepolia.id,blockNumber:block.number.toString(),blockTimestamp:block.timestamp.toString()} }
     return reply({content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result})
   } catch { return fail(-32603,'Sepolia RPC unavailable; try again.') }
 }
