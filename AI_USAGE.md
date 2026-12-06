@@ -9,3 +9,5 @@ Codex assisted with the experimental quote, policy, storage, settlement and wall
 - Used Hallmark's open-source audit tool to check the existing explorer at desktop and mobile widths and guide an Onama-branded visual refinement. Automated findings do not constitute a security audit or proof of payment execution.
 
 - Used the coding assistant to refine section spacing and connect the hero's visual states to the existing live ENS lookup, with reduced-motion support.
+
+- Used the coding assistant and Hallmark browser checks to separate the product narrative from the Vite application, with conceptual diagrams labeled and live MCP/ENS calls tested separately.

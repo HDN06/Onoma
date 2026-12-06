@@ -36,4 +36,4 @@ The featured explorer reads the analyst's records live from Sepolia. The orange 
 
 ### Identity lookup interface
 
-The hero explains Onoma's ENS identity and payment-detail lookup and offers a one-click demo for `analyst.onoma-fleet.eth`. Its visual follows the actual lookup: ENS records, account consent, registry association and payment preferences show their live progress and outcomes. Motion runs only while a lookup is in progress and respects reduced-motion preferences. The explorer below provides the underlying evidence and failure messages. Section spacing and the layout adapt to mobile screens. These checks do not establish service safety; paid execution remains disabled.
+The public website at `/` explains the product and labels its diagrams as conceptual. The separate application at `/app/explorer` resolves ENS records and reports consent, registry association and preferences from Sepolia. `/app/playground` runs a real free balance check, `/app/fleet` reads live resolver, recipient and signer records, and `/app/developers` discovers and calls the public MCP tools. Paid execution remains disabled; these checks do not establish service safety.
