@@ -9,7 +9,7 @@ Onoma helps applications inspect an agent service's ENS identity and test paymen
 | Quick glance | Details |
 | --- | --- |
 | Live demo | [onoma-fleet.vercel.app](https://onoma-fleet.vercel.app) · [Playground](https://onoma-fleet.vercel.app/app/playground) · [Agent Explorer](https://onoma-fleet.vercel.app/app/explorer) |
-| Demo video | [ethglobal project showcase](https://ethglobal.com/showcase/onoma-o5q8b) |
+| Demo / showcase | [Onoma on ETHGlobal](https://ethglobal.com/showcase/onoma-o5q8b) |
 | Event | [ETHGlobal Agentic Markets](https://ethglobal.com/events/agenticmarkets) |
 | Target partner track | ENS — integration of agent identity and ENSv2 infrastructure; eligibility is subject to sponsor judging. |
 | Network | Ethereum Sepolia (`11155111`) |
@@ -31,6 +31,48 @@ The categories below follow [ETHGlobal's published judging criteria](https://eth
 | **WOW Factor** | Run a live identity-to-service walkthrough, then change the recipient in a labeled local simulation and observe the validator's `Recipient mismatch`. | The simulation uses synthetic inputs; it is not a submitted payment. |
 
 ## System Architecture & Agentic Workflow
+
+The diagram separates the **live identity and free-service path** from the **staged paid path**. Dashed lines denote functionality that is disabled or not verified end to end. Recipient rejection is demonstrated locally with synthetic inputs; no payment is sent. An AI client is a supported integration target, not a completed AI-driven demonstration.
+
+```mermaid
+flowchart TD
+    A["User / AI Agent"] --> B["Onoma Application"]
+    B --> C["ENSv2 Identity Layer"]
+    C --> D["Draft ENSIP-25<br/>Registry Association"]
+    C --> E["Draft ENSIP-26<br/>Service Discovery"]
+    C --> F["Draft ENSIP-28<br/>Account Consent"]
+    C --> G["Draft ENSIP-31<br/>Payment Preferences"]
+    D --> H["ERC-8004 Registry"]
+    E --> I["MCP Services<br/>Free balance check live"]
+    F --> J["EIP-712 Consent Verification"]
+    G --> K["Payment Preference Decoder"]
+    H --> L["Agent Passport<br/>Scoped evidence and results"]
+    I --> L
+    J --> L
+    K --> L
+    L -.-> M["Signed Service Quote<br/>Staged"]
+    M -.-> N["Onoma Payment Validator<br/>Staged; local simulation"]
+    N -.-> O{"Valid Payment?"}
+    O -.->|"Rejected in simulation"| P["Block Unauthorized Recipient<br/>Synthetic test"]
+    O -.->|"Approved; staged"| Q["Ethereum Sepolia Payment"]
+    Q -.-> R["Settlement Verification"]
+    R -.-> S[("Upstash Redis")]
+    R -.-> T["Service Delivery"]
+
+    classDef orange fill:#FF7A00,stroke:#CC6200,color:#FFFFFF
+    classDef cream fill:#FFF7E8,stroke:#FF7A00,color:#1A1A1A
+    classDef dark fill:#1A1A1A,stroke:#FF7A00,color:#FFFFFF
+    classDef danger fill:#FEE2E2,stroke:#DC2626,color:#991B1B
+    classDef staged fill:#FFF7E8,stroke:#FF7A00,stroke-dasharray:5 5,color:#1A1A1A
+
+    class B,C,L orange
+    class D,E,F,G cream
+    class H,I,J,K dark
+    class P danger
+    class M,N,O,Q,R,S,T staged
+```
+
+The passport reports individual checks; it does **not** establish that an agent or service is safe, or that an operating account may receive payments. ENSIP-25, 26, 28 and 31 remain drafts.
 
 ### What a judge can run now
 
