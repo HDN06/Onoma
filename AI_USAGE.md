@@ -13,3 +13,5 @@ Codex assisted with the experimental quote, policy, storage, settlement and wall
 - Used the coding assistant and Hallmark browser checks to separate the product narrative from the Vite application, with conceptual diagrams labeled and live MCP/ENS calls tested separately.
 
 - Used the coding assistant to add and browser-test a guided walkthrough of the existing live MCP tools, keeping the free quote and paid-service limitations explicit.
+
+- Used the coding assistant to refine the passport and judge-facing live walkthrough, including browser testing of both synthetic recipient outcomes.

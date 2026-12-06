@@ -41,3 +41,5 @@ The public website at `/` explains the product and labels its diagrams as concep
 The playground's unauthorized-recipient button runs the real validator with temporary synthetic identities and a synthetic policy. It does not read live ENS policy or request a wallet transaction; it illustrates the rejection logic rather than proving end-to-end payment security.
 
 The playground offers a guided free walkthrough using the analyst's published MCP service: resolve its identity, inspect the service's association and consent results, request an unauthenticated free quote and read a Sepolia balance. The interface stops on failed checks and provides the returned evidence and block link. These service responses do not establish safety or authorize payment.
+
+For a short demo, open `/app/playground`, choose **Use analyst address**, and run the live walkthrough. Expand each stage to inspect the service response, then compare the two clearly labeled recipient simulations. The simulations use synthetic policy and identities; the free quote is unauthenticated and no payment is sent.

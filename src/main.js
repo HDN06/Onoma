@@ -55,12 +55,24 @@ document.querySelector('form').addEventListener('submit', async event => {
     heading.textContent = name
     result.append(heading)
     const explorer = document.createElement('a'); explorer.href = `https://sepolia.app.ens.domains/${encodeURIComponent(name)}`; explorer.target = '_blank'; explorer.rel = 'noopener noreferrer'; explorer.textContent = 'View name in ENS ↗'; explorer.className = 'explorer'; result.append(explorer)
-    for (const [label, value] of [['Resolver', resolver], ['Payment address', address], ['Authorized quote signer (self-published)', signer], ['Agent context', context], ['MCP endpoint', endpoint]]) {
-      const row = document.createElement('div'); row.className = 'record'
-      const key = document.createElement('span'); key.textContent = label
-      const content = document.createElement('strong'); content.textContent = value || 'Not set'
-      row.append(key, content); result.append(row)
+    for (const [group, entries] of [
+      ['Identity', [['Resolver', resolver]]],
+      ['Services', [['Agent context · self-published', context], ['MCP endpoint · self-published', endpoint]]],
+      ['Payment', [['Payment address · ENS record', address], ['Quote signer · self-published', signer]]],
+    ]) {
+      const section=document.createElement('section');section.className='passport-section'
+      const title=document.createElement('h4');title.textContent=group;section.append(title)
+      for (const [label,value] of entries) {
+        const row=document.createElement('div');row.className='record'
+        const key=document.createElement('span');key.textContent=label
+        const content=document.createElement('strong');content.textContent=value || 'Not set'
+        row.append(key,content)
+        if(value && /^0x[0-9a-fA-F]{40}$/.test(value)){const link=document.createElement('a');link.href=`https://sepolia.etherscan.io/address/${value}`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View on Etherscan ↗';link.className='record-link';row.append(link)}
+        section.append(row)
+      }
+      result.append(section)
     }
+    const evidenceHeading=document.createElement('h4');evidenceHeading.className='evidence-heading';evidenceHeading.textContent='Verification evidence';result.append(evidenceHeading)
     const verification = document.createElement('div'); verification.className = 'notice'; verification.textContent = 'Checking signed owned-account consent…'; result.append(verification)
     try {
       const accounts = await verifyAccounts(client,name)
