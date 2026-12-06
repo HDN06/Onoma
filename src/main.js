@@ -1,7 +1,8 @@
 import './style.css'
-import { createPublicClient, http } from 'viem'
+import { createPublicClient, createWalletClient, custom, http, parseEther } from 'viem'
 import { normalize } from 'viem/ens'
 import { sepolia } from 'viem/chains'
+import { verifyAccounts } from './consent.js'
 
 const client = createPublicClient({ chain: sepolia, transport: http() })
 const app = document.querySelector('#app')
@@ -31,7 +32,37 @@ document.querySelector('form').addEventListener('submit', async event => {
       const content = document.createElement('strong'); content.textContent = value || 'Not set'
       row.append(key, content); result.append(row)
     }
+    const verification = document.createElement('div'); verification.className = 'notice'; verification.textContent = 'Checking signed owned-account consent…'; result.append(verification)
+    try {
+      const accounts = await verifyAccounts(client,name)
+      verification.textContent = accounts.length ? accounts.map(item => item.verified ? `Consent verified for ${item.account} until ${new Date(Number(item.expiresAt)*1000).toLocaleDateString()}. This is an operating account, not a payment address.` : `Consent not verified for ${item.account}: ${item.reason}`).join(' ') : 'No signed owned accounts published.'
+    } catch (error) { verification.textContent = `Could not verify owned accounts: ${error.shortMessage || error.message}` }
     const note = document.createElement('p'); note.className = 'notice'; note.textContent = 'These are self-published ENS records, not verified claims. Verification, quote and payment are not yet available.'; result.append(note)
+    if (address) {
+      note.textContent = 'ENS records are self-published claims. Registry identity verification and agent quotes are not yet available. Payments use Sepolia test ETH.'
+      const pay = document.createElement('form'); pay.className = 'pay-form'
+      pay.innerHTML = '<label for="amount">SEND TEST ETH</label><div class="input"><input id="amount" type="number" min="0.000001" step="any" placeholder="Amount in Sepolia ETH" required><button>Review in wallet ↗</button></div><p class="payment-status" aria-live="polite"></p>'
+      pay.addEventListener('submit', async event => {
+        event.preventDefault()
+        const status = pay.querySelector('.payment-status'); const action = pay.querySelector('button'); action.disabled = true
+        try {
+          if (!window.ethereum) throw new Error('Connect a browser wallet to pay.')
+          const chainId = await window.ethereum.request({ method: 'eth_chainId' })
+          if (chainId !== '0xaa36a7') throw new Error('Switch your wallet to Sepolia before paying.')
+          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' })
+          const fresh = await client.getEnsAddress({ name })
+          if (!fresh || fresh.toLowerCase() !== address.toLowerCase()) throw new Error('The ENS payment address changed. Resolve the name again before paying.')
+          const value = parseEther(pay.querySelector('input').value)
+          if (value <= 0n) throw new Error('Enter an amount greater than zero.')
+          const wallet = createWalletClient({ chain: sepolia, transport: custom(window.ethereum) })
+          const hash = await wallet.sendTransaction({ account: accounts[0], to: fresh, value })
+          status.replaceChildren(document.createTextNode('Transaction submitted: '))
+          const link = document.createElement('a'); link.href = `https://sepolia.etherscan.io/tx/${hash}`; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'View on Sepolia Etherscan ↗'; status.append(link)
+        } catch (error) { status.textContent = error.shortMessage || error.message }
+        finally { action.disabled = false }
+      })
+      result.append(pay)
+    }
   } catch (error) { result.textContent = `Resolution failed: ${error.shortMessage || error.message}` }
   finally { button.disabled = false }
 })
