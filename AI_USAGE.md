@@ -7,3 +7,5 @@ An experimental browser-side SmolLM2 explanation was tested and removed after it
 Codex assisted with the experimental quote, policy, storage, settlement and wallet code and test cases. Human review and end-to-end validation remain necessary; these components are not yet authorized for real funds.
 
 - Used Hallmark's open-source audit tool to check the existing explorer at desktop and mobile widths and guide an Onama-branded visual refinement. Automated findings do not constitute a security audit or proof of payment execution.
+
+- Used the coding assistant to refine section spacing and connect the hero's visual states to the existing live ENS lookup, with reduced-motion support.
