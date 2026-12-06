@@ -74,6 +74,21 @@ flowchart TD
 
 The passport reports individual checks; it does **not** establish that an agent or service is safe, or that an operating account may receive payments. ENSIP-25, 26, 28 and 31 remain drafts.
 
+### Current status and evidence
+
+Last checked **December 6, 2026**, against repository commit `f8387ad`. These are scoped observations, not a security audit or a guarantee of future availability.
+
+| Capability | Status | Evidence and limits |
+| --- | --- | --- |
+| ENS identity and agent records | **Live on Sepolia** | [`analyst.onoma-fleet.eth`](https://sepolia.app.ens.domains/analyst.onoma-fleet.eth) resolves through the project's [permissioned resolver](https://sepolia.etherscan.io/address/0xdB0238C042A565f7B60E7C142DBA9a4Bffc9613b). Records can change; read them live. |
+| Registry association and EOA consent | **Live checks; local negative tests** | ERC-8004 agent **11947** and ENS association are checked in [`src/registry.js`](src/registry.js); EOA consent is checked in [`src/consent.js`](src/consent.js). Registry mismatch, missing attestation and wrong-chain cases passed in `node scripts/test-registry.mjs`. Association does not prove safety; consent is not recipient authorization. |
+| MCP discovery and free balance service | **Live service** | `node scripts/check-mcp-client.mjs` used the official MCP SDK to read Sepolia block **12282964**. It is deterministic and free; the quote is unauthenticated. |
+| Recipient mismatch | **Local simulation** | `node scripts/test-wallet-payment.mjs` rejected an unauthorized recipient before a wallet transaction request. The playground uses synthetic identities and policy inputs; it does not send a payment. |
+| Payment storage and settlement | **Staged; paid execution disabled** | [`api/commerce-status`](https://onoma-fleet.vercel.app/api/commerce-status) reported Redis connected and the dedicated signer not configured. Local firewall and settlement negative tests passed; the paid flow is not verified end to end. |
+| External AI-client execution | **Not demonstrated** | MCP tools are available, but no genuine AI-driven client execution is claimed. |
+
+Historical onchain evidence: [resolver deployment](https://sepolia.etherscan.io/tx/0xadd4859788c737b9cfae390956e9e54f4422719f6dd00978eba333859ee73f9f) · [agent registration](https://sepolia.etherscan.io/tx/0x36128343268d7d8f73d2691fa4467facfdba7b94deed37371a5346b7ef8be8a1) · [ENS association](https://sepolia.etherscan.io/tx/0xd178058518bb5f136630e8e39aeabc7a058f1a4899ad9842320c225f8bcaef92) · [scoped delegation](https://sepolia.etherscan.io/tx/0xb1bfd08c09da83c968435a4c94bfd849d25026e18b2bdd1b1404c6898bda7941). The previously recorded direct Sepolia transfer was not payment for a service.
+
 ### What a judge can run now
 
 1. **Trigger:** Open the [Playground](https://onoma-fleet.vercel.app/app/playground), choose **Use analyst address** to resolve the featured address from ENS, and start the walkthrough. A different Ethereum address can be entered instead.
@@ -99,6 +114,19 @@ The intended flow binds an expiring EIP-712 quote to service, request, payer, re
 | Onchain infrastructure | Existing ENSv2 contracts and ERC-8004 Sepolia registry; project deployment and record scripts in [`scripts/`](scripts/). |
 | Staged commerce storage | `@upstash/redis` for server-only quote and redemption primitives: [`src/redemption-store.js`](src/redemption-store.js). |
 | Hosting | Vercel; app route rewrites in [`vercel.json`](vercel.json). |
+
+### Repository map and trust boundaries
+
+| Path | Responsibility |
+| --- | --- |
+| [`src/main.js`](src/main.js), [`src/product.js`](src/product.js) | Explorer, guided playground, fleet and MCP console. |
+| [`src/registry.js`](src/registry.js), [`src/consent.js`](src/consent.js), [`src/preferences.js`](src/preferences.js) | Registry association, EOA consent and payment-preference checks. |
+| [`api/mcp.js`](api/mcp.js) | Public deterministic MCP tools and free balance service. |
+| [`src/firewall.js`](src/firewall.js), [`src/payment-policy.js`](src/payment-policy.js) | Quote-validation primitive and live ENS-derived policy assembly; not a complete payment firewall. |
+| [`api/commerce.js`](api/commerce.js), [`src/settlement.js`](src/settlement.js), [`src/redemption-store.js`](src/redemption-store.js) | Disabled paid endpoint, settlement checks and server-side Redis redemption primitives. |
+| [`scripts/`](scripts/) | Deployment, record publication, read-only checks and negative tests. Some scripts mutate Sepolia; inspect them before running. |
+
+The browser never needs the Redis token or service signing key for the free demo. The registry owner, consented operating account, payment recipient and quote signer are distinct roles; do not infer one role's authority from another. ENS record delegation does not restrict wallet spending.
 
 ## Partner & Sponsor Tech Integrations (Verifiable Proof)
 
