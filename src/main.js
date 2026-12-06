@@ -37,9 +37,24 @@ document.querySelector('form').addEventListener('submit', async event => {
       const accounts = await verifyAccounts(client,name)
       verification.textContent = accounts.length ? accounts.map(item => item.verified ? `Consent verified for ${item.account} until ${new Date(Number(item.expiresAt)*1000).toLocaleDateString()}. This is an operating account, not a payment address.` : `Consent not verified for ${item.account}: ${item.reason}`).join(' ') : 'No signed owned accounts published.'
     } catch (error) { verification.textContent = `Could not verify owned accounts: ${error.shortMessage || error.message}` }
+    if (endpoint) {
+      const quote = document.createElement('form'); quote.className = 'quote-form'
+      quote.innerHTML = '<label for="quote-address">QUOTE A SEPOLIA BALANCE CHECK</label><div class="input"><input id="quote-address" placeholder="0x address to check" required><button>Get live quote ↗</button></div><p class="quote-status" aria-live="polite"></p>'
+      quote.addEventListener('submit',async event => {
+        event.preventDefault(); const status=quote.querySelector('.quote-status'); const action=quote.querySelector('button'); action.disabled=true
+        try {
+          const url=new URL(endpoint); if(url.protocol!=='https:') throw new Error('Only HTTPS MCP endpoints are supported.')
+          const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'quote_balance_check',arguments:{address:quote.querySelector('input').value.trim()}}})})
+          if(!response.ok) throw new Error(`Service returned HTTP ${response.status}`)
+          const body=await response.json(); if(body.error) throw new Error(body.error.message)
+          const value=body.result?.structuredContent; if(!value) throw new Error('Service returned an unsupported quote')
+          status.textContent=`Quote: ${value.price} ${value.asset} on chain ${value.chainId}. ${value.note || ''} Expires ${value.expiresAt}. This is a service claim, not a verified guarantee.`
+        } catch(error) { status.textContent=`Quote unavailable: ${error.message}` } finally { action.disabled=false }
+      }); result.append(quote)
+    }
     const note = document.createElement('p'); note.className = 'notice'; note.textContent = 'These are self-published ENS records, not verified claims. Verification, quote and payment are not yet available.'; result.append(note)
     if (address) {
-      note.textContent = 'ENS records are self-published claims. Registry identity verification and agent quotes are not yet available. Payments use Sepolia test ETH.'
+      note.textContent = 'ENS records and quotes are self-published claims. Registry identity verification is not yet available. Payments use Sepolia test ETH.'
       const pay = document.createElement('form'); pay.className = 'pay-form'
       pay.innerHTML = '<label for="amount">SEND TEST ETH</label><div class="input"><input id="amount" type="number" min="0.000001" step="any" placeholder="Amount in Sepolia ETH" required><button>Review in wallet ↗</button></div><p class="payment-status" aria-live="polite"></p>'
       pay.addEventListener('submit', async event => {
