@@ -1,4 +1,5 @@
-<img width="500" height="500" alt="Twisted Orange Ribbon Loop" src="https://github.com/user-attachments/assets/37da6b7b-b3b2-4427-8101-c14c5d974898" />
+<img width="3000" height="1000" alt="image" src="https://github.com/user-attachments/assets/442f9244-0857-421c-8210-7cf1fdb3a2f2" />
+
 
 # Onoma — Know who you pay.
 <!-- <img width="940" height="600" alt="yeahhhhhh 2026-12-06 at 7 36 39 PM" src="https://github.com/user-attachments/assets/460a1dd0-49f5-4336-973a-23b2ee20c02c" /> -->
