@@ -17,3 +17,5 @@ Codex assisted with the experimental quote, policy, storage, settlement and wall
 - Used the coding assistant to refine the passport and judge-facing live walkthrough, including browser testing of both synthetic recipient outcomes.
 
 - Used the coding assistant to create a code-native layered hero illustration inspired by the user-supplied reference, with reduced-motion support.
+
+- Used the coding assistant to integrate the user-supplied transparent ribbon and refine the layered hero's labels and mobile presentation.
