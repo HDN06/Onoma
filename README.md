@@ -5,7 +5,7 @@ Onoma helps applications inspect an agent service's ENS identity and test paymen
 | Quick glance | Details |
 | --- | --- |
 | Live demo | [onoma-fleet.vercel.app](https://onoma-fleet.vercel.app) · [Playground](https://onoma-fleet.vercel.app/app/playground) · [Agent Explorer](https://onoma-fleet.vercel.app/app/explorer) |
-| Demo video | ethglobal.com/showcase/onoma-o5q8b |
+| Demo video | [ethglobal project showcase](https://ethglobal.com/showcase/onoma-o5q8b) |
 | Event | [ETHGlobal Agentic Markets](https://ethglobal.com/events/agenticmarkets) |
 | Target partner track | ENS — integration of agent identity and ENSv2 infrastructure; eligibility is subject to sponsor judging. |
 | Network | Ethereum Sepolia (`11155111`) |
