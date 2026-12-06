@@ -1,4 +1,5 @@
 # Onoma — Know who you pay.
+<img width="940" height="600" alt="yeahhhhhh 2026-12-06 at 7 36 39 PM" src="https://github.com/user-attachments/assets/460a1dd0-49f5-4336-973a-23b2ee20c02c" />
 
 Onoma helps applications inspect an agent service's ENS identity and test payment instructions before trusting a recipient.
 
