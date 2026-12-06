@@ -37,3 +37,5 @@ The featured explorer reads the analyst's records live from Sepolia. The orange 
 ### Identity lookup interface
 
 The public website at `/` explains the product and labels its diagrams as conceptual. The separate application at `/app/explorer` resolves ENS records and reports consent, registry association and preferences from Sepolia. `/app/playground` runs a real free balance check, `/app/fleet` reads live resolver, recipient and signer records, and `/app/developers` discovers and calls the public MCP tools. Paid execution remains disabled; these checks do not establish service safety.
+
+The playground's unauthorized-recipient button runs the real validator with temporary synthetic identities and a synthetic policy. It does not read live ENS policy or request a wallet transaction; it illustrates the rejection logic rather than proving end-to-end payment security.

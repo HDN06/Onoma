@@ -1,3 +1,7 @@
+import { namehash, zeroAddress } from 'viem'
+import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
+import { quoteTypes, validatePayment } from './firewall.js'
+import { REPORT_PRICE, REPORT_SERVICE, reportRequestHash } from './report.js'
 const endpoint = 'https://onoma-fleet.vercel.app/api/mcp'
 const analyst = 'analyst.onoma-fleet.eth'
 const nav = [ ['explorer','Explorer'], ['playground','Playground'], ['fleet','Fleet'], ['developers','Developers'] ]
@@ -27,7 +31,20 @@ export function setupApplication({client}) {
     document.querySelector('#load-fleet').addEventListener('click',async()=>{const out=document.querySelector('#fleet-result');out.textContent='Reading Sepolia…';try{const [resolver,recipient,signer]=await Promise.all([client.getEnsResolver({name:analyst}),client.getEnsAddress({name:analyst}),client.getEnsText({name:analyst,key:'com.onoma.quote-signer'})]);renderResult(out,{name:analyst,resolver,recipient,quoteSigner:signer})}catch(error){out.textContent=`Unable to read records: ${error.shortMessage||error.message}`}})
   }
   if(selected==='playground'){
-    main.insertAdjacentHTML('beforeend',`<section class="app-panel"><p class="section-index">Commerce playground</p><h1>Test a real service.</h1><p>Request a free Sepolia balance check from the published MCP service. Paid quotes, wallet approval and settlement are staged and disabled pending security and end-to-end testing.</p><div class="app-grid"><div><h2>Free balance check</h2><form id="balance-form"><label for="balance-address">Ethereum address</label><div class="input"><input id="balance-address" placeholder="0x…" required><button>Read balance</button></div></form><pre id="balance-result" aria-live="polite">Result will appear here.</pre></div><aside><h2>Payment validation</h2><p>Intended checks include quote signature, recipient, amount, asset, network and expiry. A local security test rejects an unauthorized recipient before requesting a wallet transaction.</p><p class="app-warning">Paid execution unavailable. This screen does not submit a transaction or simulate a successful payment.</p></aside></div></section>`)
+    main.insertAdjacentHTML('beforeend',`<section class="app-panel"><p class="section-index">Commerce playground</p><h1>Test a real service.</h1><p>Request a free Sepolia balance check from the published MCP service. Paid quotes, wallet approval and settlement are staged and disabled pending security and end-to-end testing.</p><div class="app-grid"><div><h2>Free balance check</h2><form id="balance-form"><label for="balance-address">Ethereum address</label><div class="input"><input id="balance-address" placeholder="0x…" required><button>Read balance</button></div></form><pre id="balance-result" aria-live="polite">Result will appear here.</pre></div><aside><h2>Payment validation</h2><p>Intended checks include quote signature, recipient, amount, asset, network and expiry. A local security test rejects an unauthorized recipient before requesting a wallet transaction.</p><p class="app-warning">Paid execution unavailable. This screen does not submit a transaction or simulate a successful payment.</p><button type="button" id="test-recipient">Test unauthorized recipient</button><pre id="recipient-result" aria-live="polite">Simulation uses temporary test identities; no network or wallet request.</pre></aside></div></section>`)
+    document.querySelector('#test-recipient').addEventListener('click',async()=>{
+      const out=document.querySelector('#recipient-result');out.textContent='Running local validation…'
+      try {
+        const signer=privateKeyToAccount(generatePrivateKey()),payer=privateKeyToAccount(generatePrivateKey()).address,recipient=privateKeyToAccount(generatePrivateKey()).address,attacker=privateKeyToAccount(generatePrivateKey()).address
+        const now=BigInt(Math.floor(Date.now()/1000)),requestHash=reportRequestHash(recipient)
+        const quote={id:`0x${'1'.repeat(64)}`,service:REPORT_SERVICE,provider:namehash(analyst),requestHash,payer,recipient:attacker,asset:zeroAddress,chainId:11155111n,amount:REPORT_PRICE,issuedAt:now,expiresAt:now+120n}
+        const signature=await signer.signTypedData({domain:{name:'Onoma Quote',version:'1',chainId:11155111},types:quoteTypes,primaryType:'Quote',message:quote})
+        const policy={signer:signer.address,chainId:11155111,asset:'native-eth',payer,resolvedRecipient:recipient,budget:REPORT_PRICE,provider:quote.provider,service:REPORT_SERVICE,requestHash,accountConsentVerified:true,registryVerified:true,requireRegistry:true,freshResolution:true}
+        const proposed={payer,recipient:attacker,amount:REPORT_PRICE,chainId:11155111,asset:'native-eth'}
+        const result=await validatePayment({quote,signature,policy,proposed,now})
+        renderResult(out,{simulation:true,expectedRecipient:recipient,quotedRecipient:attacker,allowed:result.allowed,reasons:result.failures,note:'Synthetic policy and identities; no live ENS checks, wallet request or payment.'})
+      } catch(error) {out.textContent=`Simulation failed: ${error.message}`}
+    })
     document.querySelector('#balance-form').addEventListener('submit',async e=>{e.preventDefault();const out=document.querySelector('#balance-result');out.textContent='Calling the live MCP service…';try{renderResult(out,await mcp('tools/call',{name:'check_balance',arguments:{address:document.querySelector('#balance-address').value.trim()}}))}catch(error){out.textContent=`Request failed: ${error.message}`}})
   }
   if(selected==='developers'){
