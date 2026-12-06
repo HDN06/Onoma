@@ -1,12 +1,11 @@
-import {encodeAbiParameters,getAddress,keccak256,namehash,parseEther,toHex,zeroAddress} from 'viem'
+import {getAddress,namehash,toHex,zeroAddress} from 'viem'
 import {randomBytes} from 'node:crypto'
 import {normalize} from 'viem/ens'
 import {quoteTypes,validatePayment} from './firewall.js'
 import {resolvePaymentPolicy} from './payment-policy.js'
 
-export const REPORT_SERVICE=keccak256(toHex('onoma.wallet-intelligence.v1'))
-export const REPORT_PRICE=parseEther('0.000001')
-export function reportRequestHash(target){return keccak256(encodeAbiParameters([{type:'address'}],[getAddress(target)]))}
+import {REPORT_SERVICE,REPORT_PRICE,reportRequestHash} from './report.js'
+export {REPORT_SERVICE,REPORT_PRICE,reportRequestHash} from './report.js'
 // Server only. The quote is saved before returning it. Caller must impose abuse
 // controls and keep the signing account isolated from browser code.
 export async function issueReportQuote({client,store,signer,name,payer,target,budget}){

@@ -12,7 +12,9 @@ Prototype policy assembly now reads the live ERC-8004 association, consent, ENS 
 
 A dedicated service signer has been generated locally and its public address authorized in ENS. Upstash storage and settlement-validation primitives are being integrated; atomic concurrency, hosted configuration and the complete paid flow have not been verified. Paid execution remains disabled.
 
-The Vercel readiness endpoint reported Redis connected but the service signer absent. A disabled-by-default server quote and redemption implementation and restricted storage diagnostic are present in source; they are not evidence of a working paid service. Confirm Redis atomicity, configure the dedicated key securely, test payment and retries, review abuse controls, and only then consider enabling it.
+The Vercel readiness endpoint reported Redis connected but the service signer absent. A signer-authorized diagnostic against production Redis passed concurrent idempotent retry and rejected a different transaction, using isolated test data and no payment. A disabled-by-default server quote and redemption implementation is present; it is not evidence of a working paid service. Configure the dedicated key securely, test actual payment and retries, review abuse controls, and only then consider enabling it.
+
+An unconnected wallet module checks the signed quote and fresh policy, includes the quote ID as transaction input, and waits for two confirmations. Its unauthorized-recipient unit test prevents any wallet transaction request. It has not been tested with an actual browser wallet or connected to the UI.
 
 Not complete: authenticated quotes, payment firewall, wallet transaction flow tied to a quote, payment-to-service settlement, AI-agent interaction, and comprehensive security and browser testing. A prior scripted Sepolia transfer was separate from service delivery. The free service does not require payment. No universal identity or payment safety is implied by account consent.
 

@@ -7,7 +7,7 @@ import {sepolia} from 'viem/chains'
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store')
   if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'})
-  const status={storage:'not-configured',signer:'not-configured',paidExecution:'disabled'}
+  const status={storage:'not-configured',signer:'not-configured',paidExecution:process.env.ONOMA_PAID_ENABLED==='true'?'enabled-unverified':'disabled'}
   if(process.env.KV_REST_API_URL&&process.env.KV_REST_API_TOKEN){
     try{const redis=new Redis({url:process.env.KV_REST_API_URL,token:process.env.KV_REST_API_TOKEN,automaticDeserialization:false});status.storage=await redis.ping()==='PONG'?'connected':'unavailable'}catch{status.storage='unavailable'}
   }
