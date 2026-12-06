@@ -2,11 +2,13 @@
 
 Know who you pay.
 
-Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. A connected browser wallet can submit a Sepolia ETH transfer after the app re-resolves the address and checks it has not changed. This payment flow has not yet been tested end to end. Registry verification and AI agent execution are not implemented yet.
+Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The Resolve screen queries an entered name's address, agent context and MCP endpoint through viem. These records are self-published claims. A connected browser wallet can submit a Sepolia ETH transfer after the app re-resolves the address and checks it has not changed. A scripted Sepolia transfer to the resolved name succeeded; the browser-wallet flow has not yet been tested end to end. Registry verification and AI agent execution are not implemented yet.
 
 The app verifies draft ENSIP-28 EOA account-consent signatures for Sepolia, including expiry and name binding. Contract-account (ERC-1271) verification is not implemented and is shown as unsupported. A verified operating account is not a payment address or proof of agent quality. The live site is https://onoma-fleet.vercel.app; it may lag the latest commit during deployment.
 
 The agent publishes draft ENSIP-31 payment preferences for native Sepolia ETH. The reader currently accepts ERC-7930 EVM native and token entries; malformed or unsupported records are rejected in their entirety. A missing asset does not mean it cannot be accepted. The free MCP quote does not require a transfer.
+
+An experimental no-key browser model was tested and cut: it confused wallet addresses with IP addresses. The current MCP service does not run AI, so this project is not yet a complete AI-agent submission.
 
 The project owns `onoma-fleet.eth` on Sepolia and has deployed its permissioned resolver. An operator can update the `com.onoma.availability` text key; this grant applies across names served by that resolver. A protected `agent-context` write was rejected in simulation. This is record delegation, not a spending limit.
 
