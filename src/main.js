@@ -24,6 +24,7 @@ document.querySelector('form').addEventListener('submit', async event => {
     const heading = document.createElement('h3')
     heading.textContent = name
     result.append(heading)
+    const explorer = document.createElement('a'); explorer.href = `https://sepolia.app.ens.domains/${encodeURIComponent(name)}`; explorer.target = '_blank'; explorer.rel = 'noopener noreferrer'; explorer.textContent = 'View name in ENS ↗'; explorer.className = 'explorer'; result.append(explorer)
     for (const [label, value] of [['Payment address', address], ['Agent context', context], ['MCP endpoint', endpoint]]) {
       const row = document.createElement('div'); row.className = 'record'
       const key = document.createElement('span'); key.textContent = label
