@@ -23,3 +23,5 @@ ERC-8004 Sepolia identity ID 11947 and its ENSIP-25 association are on-chain and
 To inspect: visit the production URL, enter `analyst.onoma-fleet.eth`, read the records and request the free quote. The live endpoint is `https://onoma-fleet.vercel.app/api/mcp`; `node scripts/check-mcp-client.mjs` runs an independent official SDK client. ENS endpoint transaction: https://sepolia.etherscan.io/tx/0xeb35a7a09d54009b1997d958a1ed90b0dcc1f4708cd0c5e44a342c96ca0753b7.
 
 The redesigned local explorer has been browser-tested for featured identity resolution and live verification results. The redesigned interface does not enable the staged paid flow; browser-wallet, mobile and production verification remain outstanding.
+
+Onoma's supplied orange ribbon and brand palette are used in the refined explorer. The featured lookup was verified in a local browser against live Sepolia records. Hallmark's rendered desktop/mobile lint reported clean after the refinement; paid execution and a genuine external AI-client demonstration remain incomplete.

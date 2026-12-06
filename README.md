@@ -31,3 +31,5 @@ An experimental `api/commerce` implementation is guarded by `ONOMA_PAID_ENABLED`
 Run locally with `npm install` and `npm run dev`. The public Sepolia RPC must be reachable by the browser. A production build is available with `npm run build`. `npm run check:ens` checks the documented ENS readiness fixture against Sepolia. `node scripts/create-wallets.mjs` creates two new keys in an exclusive, owner-readable `.env`; it refuses to overwrite an existing file. Use these accounts only for this project on Sepolia and never fund them with real assets.
 
 ENSIP-25, ENSIP-26, ENSIP-28 and ENSIP-31 are drafts. ENS Enhanced Access Control governs ENS permissions; it does not limit wallet spending.
+
+The featured explorer reads the analyst's records live from Sepolia. The orange ribbon asset and cream, orange and charcoal palette are supplied Onoma branding. Paid execution remains disabled pending full security and settlement testing.

@@ -5,3 +5,5 @@ Codex assisted with initial project setup and will assist implementation. All de
 An experimental browser-side SmolLM2 explanation was tested and removed after it confused wallet addresses with IP addresses. The public MCP service is deterministic and does not run AI.
 
 Codex assisted with the experimental quote, policy, storage, settlement and wallet code and test cases. Human review and end-to-end validation remain necessary; these components are not yet authorized for real funds.
+
+- Used Hallmark's open-source audit tool to check the existing explorer at desktop and mobile widths and guide an Onama-branded visual refinement. Automated findings do not constitute a security audit or proof of payment execution.
