@@ -35,3 +35,5 @@ The playground now includes a local unauthorized-recipient scenario using the ac
 The playground's guided free walkthrough now performs live MCP identity, registry, consent, free quote and balance calls with per-stage states and inspectable responses. A local browser completed the sequence and rejected invalid input. It uses responses from the same MCP service; it is not independent payment verification, an AI-client demonstration or a paid transaction.
 
 Judge-facing refinement: the playground resolves the analyst address on request, displays per-stage live evidence and runs matching and changed-recipient simulations with synthetic policy inputs. The explorer groups real records and links addresses to Sepolia Etherscan. Browser checks passed for the live walkthrough and both simulations. These do not constitute paid settlement or external AI execution.
+
+Fleet live evidence now includes the registry owner and signed operating-account consent alongside the resolver, recipient and quote signer. The MCP console supports copying a tool request. The local fleet read was browser-tested against Sepolia.
