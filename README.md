@@ -16,6 +16,8 @@ The first registered subname is `analyst.onoma-fleet.eth`. It resolves to the te
 
 The MCP service uses the official TypeScript SDK with stateless Streamable HTTP. It exposes discovery, ENS resolution, account-consent inspection, payment-preference inspection, free quote and balance tools. `node scripts/check-mcp.mjs` tests a local SDK client/server handshake; `node scripts/check-mcp-client.mjs` checks the public deployment. These checks do not establish an AI-driven interaction, payment authorization, full protocol conformance, rate limiting or production security.
 
+`src/firewall.js` is an isolated experimental signed-quote validation primitive, exercised by `node scripts/test-firewall.mjs`. It is not connected to the UI or MCP, does not issue quotes, verify receipts, prevent replay, or independently establish trusted policy inputs. Do not use it to authorize payments. Paid execution remains disabled.
+
 Run locally with `npm install` and `npm run dev`. The public Sepolia RPC must be reachable by the browser. A production build is available with `npm run build`. `npm run check:ens` checks the documented ENS readiness fixture against Sepolia. `node scripts/create-wallets.mjs` creates two new keys in an exclusive, owner-readable `.env`; it refuses to overwrite an existing file. Use these accounts only for this project on Sepolia and never fund them with real assets.
 
 ENSIP-25, ENSIP-26, ENSIP-28 and ENSIP-31 are drafts. ENS Enhanced Access Control governs ENS permissions; it does not limit wallet spending.
