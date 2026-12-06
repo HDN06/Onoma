@@ -25,3 +25,5 @@ To inspect: visit the production URL, enter `analyst.onoma-fleet.eth`, read the 
 The redesigned local explorer has been browser-tested for featured identity resolution and live verification results. The redesigned interface does not enable the staged paid flow; browser-wallet, mobile and production verification remain outstanding.
 
 Onoma's supplied orange ribbon and brand palette are used in the refined explorer. The featured lookup was verified in a local browser against live Sepolia records. Hallmark's rendered desktop/mobile lint reported clean after the refinement; paid execution and a genuine external AI-client demonstration remain incomplete.
+
+UI update (`14a3fa8`): the hero now describes ENS identity and payment-detail inspection, with an animation driven by the live lookup's actual stages and results. Section spacing and mobile presentation were refined. The local browser and production build passed the checks recorded in `ONOMA_PROJECT_CONTEXT.md`; this is not a paid execution or external AI-client demonstration.

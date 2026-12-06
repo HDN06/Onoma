@@ -33,3 +33,7 @@ Run locally with `npm install` and `npm run dev`. The public Sepolia RPC must be
 ENSIP-25, ENSIP-26, ENSIP-28 and ENSIP-31 are drafts. ENS Enhanced Access Control governs ENS permissions; it does not limit wallet spending.
 
 The featured explorer reads the analyst's records live from Sepolia. The orange ribbon asset and cream, orange and charcoal palette are supplied Onoma branding. Paid execution remains disabled pending full security and settlement testing.
+
+### Identity lookup interface
+
+The hero explains Onoma's ENS identity and payment-detail lookup and offers a one-click demo for `analyst.onoma-fleet.eth`. Its visual follows the actual lookup: ENS records, account consent, registry association and payment preferences show their live progress and outcomes. Motion runs only while a lookup is in progress and respects reduced-motion preferences. The explorer below provides the underlying evidence and failure messages. Section spacing and the layout adapt to mobile screens. These checks do not establish service safety; paid execution remains disabled.
