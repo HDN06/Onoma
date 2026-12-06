@@ -6,6 +6,8 @@ Onoma is an in-progress ENSv2 agent discovery and payment demo for Sepolia. The 
 
 The app verifies draft ENSIP-28 EOA account-consent signatures for Sepolia, including expiry and name binding. Contract-account (ERC-1271) verification is not implemented and is shown as unsupported. A verified operating account is not a payment address or proof of agent quality. The live site is https://onoma-fleet.vercel.app; it may lag the latest commit during deployment.
 
+The agent publishes draft ENSIP-31 payment preferences for native Sepolia ETH. The reader currently accepts ERC-7930 EVM native and token entries; malformed or unsupported records are rejected in their entirety. A missing asset does not mean it cannot be accepted. The free MCP quote does not require a transfer.
+
 The project owns `onoma-fleet.eth` on Sepolia and has deployed its permissioned resolver. An operator can update the `com.onoma.availability` text key; this grant applies across names served by that resolver. A protected `agent-context` write was rejected in simulation. This is record delegation, not a spending limit.
 
 The first registered subname is `analyst.onoma-fleet.eth`. It resolves to the test wallet and publishes its live MCP endpoint. The experimental service in `api/mcp.js` returns free quotes and reads Sepolia account balances. It is deterministic software, not an AI model, and does not require or verify payment. The parent registry retains administrative control over the subname. `scripts/create-agent.mjs` documents the setup; it is a one-time deployment script and should not be rerun after registration.

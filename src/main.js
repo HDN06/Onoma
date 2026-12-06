@@ -2,7 +2,8 @@ import './style.css'
 import { createPublicClient, createWalletClient, custom, http, parseEther } from 'viem'
 import { normalize } from 'viem/ens'
 import { sepolia } from 'viem/chains'
-import { verifyAccounts } from './consent.js'
+import { readData, verifyAccounts } from './consent.js'
+import { parsePreferences } from './preferences.js'
 
 const client = createPublicClient({ chain: sepolia, transport: http() })
 const app = document.querySelector('#app')
@@ -37,6 +38,11 @@ document.querySelector('form').addEventListener('submit', async event => {
       const accounts = await verifyAccounts(client,name)
       verification.textContent = accounts.length ? accounts.map(item => item.verified ? `Consent verified for ${item.account} until ${new Date(Number(item.expiresAt)*1000).toLocaleDateString()}. This is an operating account, not a payment address.` : `Consent not verified for ${item.account}: ${item.reason}`).join(' ') : 'No signed owned accounts published.'
     } catch (error) { verification.textContent = `Could not verify owned accounts: ${error.shortMessage || error.message}` }
+    const preferences=document.createElement('div'); preferences.className='notice'; preferences.textContent='Reading payment preferences…'; result.append(preferences)
+    try {
+      const entries=parsePreferences(await readData(client,name,'payment-preference'))
+      preferences.textContent=entries.length ? `Draft ENSIP-31 payment preferences: ${entries.map(e=>e.token ? `token ${e.token} on chain ${e.chainId}` : `native asset on chain ${e.chainId}${e.chainId==='11155111'?' (Sepolia ETH)':''}`).join('; ')}. This list is not exclusive.` : 'No payment preferences published.'
+    } catch(error) { preferences.textContent=`Payment preferences unavailable or unsupported: ${error.shortMessage || error.message}` }
     if (endpoint) {
       const quote = document.createElement('form'); quote.className = 'quote-form'
       quote.innerHTML = '<label for="quote-address">QUOTE A SEPOLIA BALANCE CHECK</label><div class="input"><input id="quote-address" placeholder="0x address to check" required><button>Get live quote ↗</button></div><p class="quote-status" aria-live="polite"></p>'
