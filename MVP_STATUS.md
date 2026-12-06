@@ -8,6 +8,8 @@ The server uses the official MCP SDK and adds discovery and ENS inspection tools
 
 An isolated signed-quote validation primitive has passing negative tests but is not integrated or sufficient for payment authorization; quote issuance, trust establishment, replay protection and settlement verification are missing.
 
+Prototype policy assembly now reads the live ERC-8004 association, consent, ENS payout address and payment preference. The signed quote format includes asset and chain, and tests cover signature changes and recipient mismatch. This is still not a complete payment firewall: no server signer or authenticated paid quote exists, fresh inputs are not an atomic snapshot, and no durable settlement or redemption is implemented. Do not deploy the owner or operator key to host a quote signer.
+
 Not complete: authenticated quotes, payment firewall, wallet transaction flow tied to a quote, payment-to-service settlement, AI-agent interaction, and comprehensive security and browser testing. A prior scripted Sepolia transfer was separate from service delivery. The free service does not require payment. No universal identity or payment safety is implied by account consent.
 
 ERC-8004 Sepolia identity ID 11947 and its ENSIP-25 association are on-chain and verified from the registry metadata and ENS record. The registry pointer is self-published; association does not establish registry credibility, safety or service quality. The local browser displayed the verified association, and the deployed SDK tool returned both `claim: true` and `attested: true` for the live name.
