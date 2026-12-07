@@ -9,10 +9,10 @@ Onoma helps applications inspect an agent service's ENS identity and test paymen
 | Quick glance | Details |
 | --- | --- |
 | Live demo | [onoma-fleet.vercel.app](https://onoma-fleet.vercel.app) · [Playground](https://onoma-fleet.vercel.app/app/playground) · [Agent Explorer](https://onoma-fleet.vercel.app/app/explorer) |
-| Project overview | [Onoma showcase](https://ethglobal.com/showcase/onoma-o5q8b) |
 | Network | Ethereum Sepolia (`11155111`) |
 | Featured identity | `analyst.onoma-fleet.eth` · ERC-8004 Sepolia agent ID **11947** |
 | Current state | Live ENS inspection, MCP tools and free balance service. Paid execution and an external AI-client demonstration are **not complete**. |
+<!-- | Project overview |[Onoma showcase](https://ethglobal.com/showcase/onoma-o5q8b) | -->
 
 Agents need more than an opaque address to inspect who is offering a service and where a payment would go. Onoma combines live ENS records, ERC-8004 association checks, signed account consent, payment preferences and MCP service discovery in a guided experience. Its staged payment validator checks a quote against an independently supplied recipient and policy; the complete paid flow remains disabled.
 
